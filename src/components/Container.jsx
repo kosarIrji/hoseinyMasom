@@ -4,7 +4,10 @@ import React from "react";
 
 const Container = ({ children, className = "" }) => {
   return (
-    <div className={`px-4 sm:px-6 lg:px-1 ${className} pt-5`}>
+    <div
+      className={`px-4 sm:px-6 lg:px-1  lg:mt-[120px]  ${className} `}
+     
+    >
       {children}
     </div>
   );

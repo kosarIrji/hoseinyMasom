@@ -3,11 +3,13 @@
 @tailwind utilities;
 
 body {
-  @apply font-modam;
+  font-family: 'modam', sans-serif;
 }
-:root{
-  --background:#FFEDD5,
-  --sidebar:#D97706 (amber-600),
-  --box:#FFF6EB,
-  --main:#8F5100,
+
+:root {
+  --background: #ccedf5;
+  --sidebar: #2a577c ;
+  --text: #1e3a5f;
+  --accent: #a0dae9; 
+  --accent-soft: #ccedf5;
 }

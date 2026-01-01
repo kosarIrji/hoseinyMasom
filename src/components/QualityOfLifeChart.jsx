@@ -1,4 +1,3 @@
-// RadarChartComponent.jsx
 import {
   Radar,
   RadarChart,
@@ -17,13 +16,26 @@ const QualityOfLifeChart = ({ dataValues, names }) => {
     "فضای سبز و آرامش",
     "امنیت",
     "کیفیت کالبدی محله",
+    "ترافیک",
   ];
 
   const colors = [
-   "#f28e2b","#59a14f",  "#4e79a7",  "#e15759", "#76b7b2", "#edc948", "#b07aa1"
+    "#f28e2b",
+    "#59a14f",
+    "#4e79a7",
+    "#e15759",
+    "#76b7b2",
+    "#edc948",
+    "#b07aa1",
+    "#1BA493",
+    "#287271",
+    "#F4A261",
+    "#42047E",
+    "#221f1c",
+    "#287271",
+    
   ];
 
-  // تبدیل داده‌ها به فرمت مناسب نمودار
   const chartData = labels.map((label, i) => {
     const entry = { subject: label, fullMark: 100 };
     names.forEach((name, index) => {
@@ -32,7 +44,6 @@ const QualityOfLifeChart = ({ dataValues, names }) => {
     return entry;
   });
 
-  // رندر تیک‌های سفارشی برای محور زاویه‌ای
   const renderCustomTick = ({ payload, x, y, textAnchor }) => {
     const radiusOffset = 8;
     const angle = payload.coordinate * (Math.PI / 180);
@@ -53,16 +64,48 @@ const QualityOfLifeChart = ({ dataValues, names }) => {
     );
   };
 
+  const CustomTooltip = ({ active, payload, label }) => {
+    if (!active || !payload || payload.length === 0) return null;
+
+    const sortedPayload = [...payload].sort((a, b) => b.value - a.value);
+
+    return (
+      <div
+        style={{
+          backgroundColor: "white",
+          border: "1px solid #ccc",
+          padding: "10px",
+          borderRadius: "5px",
+          fontSize: 13,
+          color: "#333",
+        }}
+      >
+        <p style={{ marginBottom: 6, fontWeight: "bold" }}>{label}</p>
+        {sortedPayload.map((entry) => (
+          <p key={entry.dataKey} style={{ color: entry.color, margin: 0 }}>
+            {entry.name}: {entry.value}
+          </p>
+        ))}
+      </div>
+    );
+  };
+
   return (
-    <div className="w-full h-full  mx-auto bg-[#FFF6EB] rounded-2xl shadow-xl p-8 flex flex-col items-center">
-      <h2 className="text-xl md:text-2xl font-extrabold text-[#8F5100] text-center mb-6">
+    <div className="w-full h-full   mx-auto bg-white/50 backdrop-blur-md rounded-2xl shadow-xl p-6 g flex flex-col items-center">
+      <h2 className="text-xl  md:text-2xl font-extrabold text-[var(--text)] text-center">
         مقایسه کیفیت زندگی در محله‌ها
       </h2>
-      <ResponsiveContainer width="100%" height={500}>
-        <RadarChart cx="50%" cy="50%" outerRadius="75%" data={chartData}>
+      <ResponsiveContainer width="100%" height={450} > 
+        <RadarChart cx="50%" cy="45%"  outerRadius="90%" data={chartData}>
           <PolarGrid stroke="#ccc" />
           <PolarAngleAxis dataKey="subject" tick={renderCustomTick} />
-          <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fontSize: 11 }} />
+          <PolarRadiusAxis
+            angle={30}
+            domain={[0, 100]}
+            tick={{ fontSize: 9 ,fontWeight:9}}
+            textAnchor="end"
+            
+          />
           {names.map((name, index) => (
             <Radar
               key={name}
@@ -70,12 +113,15 @@ const QualityOfLifeChart = ({ dataValues, names }) => {
               dataKey={name}
               stroke={colors[index % colors.length]}
               fill={colors[index % colors.length]}
-              fillOpacity={0.3}
+              fillOpacity={0.1}
               strokeWidth={2}
             />
           ))}
-          <Tooltip />
-          <Legend wrapperStyle={{ fontSize: 14, marginTop: 10 }} />
+          <Tooltip content={<CustomTooltip /> } />
+        
+
+          <Legend wrapperStyle={{ fontSize: 14, marginTop:10}} />
+        
         </RadarChart>
       </ResponsiveContainer>
     </div>
